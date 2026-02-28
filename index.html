@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مفكرة محمود الذكية</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f3; display: flex; justify-content: center; padding-top: 50px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; }
+        h2 { color: #2c3e50; text-align: center; }
+        input { width: 70%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
+        button { padding: 10px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #219150; }
+        ul { list-style: none; padding: 0; margin-top: 20px; }
+        li { background: #f9f9f9; margin-bottom: 8px; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; border-right: 5px solid #27ae60; }
+        .delete-btn { background: #e74c3c; padding: 5px 10px; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>قائمة مهام محمود 📝</h2>
+    <div style="display: flex; gap: 5px;">
+        <input type="text" id="taskInput" placeholder="اكتب مهمة جديدة...">
+        <button onclick="addTask()">إضافة</button>
+    </div>
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    function addTask() {
+        let input = document.getElementById("taskInput");
+        let taskValue = input.value;
+        if (taskValue === "") { alert("من فضلك اكتب شيئاً!"); return; }
+
+        let ul = document.getElementById("taskList");
+        let li = document.createElement("li");
+        
+        li.innerHTML = `
+            <span>${taskValue}</span>
+            <button class="delete-btn" onclick="this.parentElement.remove()">حذف</button>
+        `;
+        
+        ul.appendChild(li);
+        input.value = ""; // تفريغ الخانة بعد الإضافة
+    }
+</script>
+
+</body>
+</html>
