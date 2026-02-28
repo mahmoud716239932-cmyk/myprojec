@@ -2,48 +2,163 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>مفكرة محمود الذكية</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المبرمج محمود | الموقع الرسمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;800&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #eef2f3; display: flex; justify-content: center; padding-top: 50px; }
-        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 350px; }
-        h2 { color: #2c3e50; text-align: center; }
-        input { width: 70%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; outline: none; }
-        button { padding: 10px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; }
-        button:hover { background-color: #219150; }
-        ul { list-style: none; padding: 0; margin-top: 20px; }
-        li { background: #f9f9f9; margin-bottom: 8px; padding: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; border-right: 5px solid #27ae60; }
-        .delete-btn { background: #e74c3c; padding: 5px 10px; font-size: 12px; }
+        :root {
+            --main-dark: #0f172a;
+            --accent-blue: #38bdf8;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: #f1f5f9;
+            color: var(--main-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* القائمة العلوية */
+        nav {
+            background: var(--glass-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 90%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--main-dark); }
+        .logo span { color: var(--accent-blue); }
+
+        /* القسم الرئيسي */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        .hero p { font-size: 1.5rem; color: var(--accent-blue); max-width: 600px; }
+
+        /* قسم الإحصائيات */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 50px 10%;
+            background: white;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 20px;
+            background: #f8fafc;
+            border-bottom: 4px solid var(--accent-blue);
+        }
+
+        .stat-card h3 { font-size: 2.5rem; margin: 0; color: var(--main-dark); }
+
+        /* قسم تواصل معي */
+        .contact {
+            padding: 80px 10%;
+            background: #f1f5f9;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box; /* لضمان عدم خروج المدخلات عن الإطار */
+        }
+
+        .btn {
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: #0ea5e9; }
+
+        /* ميزة التجاوب الفائقة */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            nav { padding: 10px 5%; }
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h2>قائمة مهام محمود 📝</h2>
-    <div style="display: flex; gap: 5px;">
-        <input type="text" id="taskInput" placeholder="اكتب مهمة جديدة...">
-        <button onclick="addTask()">إضافة</button>
+<nav>
+    <div class="logo">MAHMOUD<span>.DEV</span></div>
+    <div>مبرمج طموح</div>
+</nav>
+
+<section class="hero">
+    <h1>أنا محمود</h1>
+    <p>أقوم بتحويل الأفكار البرمجية إلى واقع ملموس.. أهلاً بك في موقعي الخاص</p>
+    <a href="#contact" style="text-decoration: none;"><button class="btn" style="width: auto; margin-top: 20px;">تواصل معي</button></a>
+</section>
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>+10</h3>
+        <p>ساعات تعلم</p>
     </div>
-    <ul id="taskList"></ul>
+    <div class="stat-card">
+        <h3>+3</h3>
+        <p>مشاريع منجزة</p>
+    </div>
+    <div class="stat-card">
+        <h3>100%</h3>
+        <p>إصرار وعزيمة</p>
+    </div>
 </div>
 
-<script>
-    function addTask() {
-        let input = document.getElementById("taskInput");
-        let taskValue = input.value;
-        if (taskValue === "") { alert("من فضلك اكتب شيئاً!"); return; }
+<section class="contact" id="contact">
+    <div class="contact-form">
+        <h2 style="text-align: center;">أرسل لي رسالة</h2>
+        <input type="text" placeholder="اسمك الكريم">
+        <input type="email" placeholder="بريدك الإلكتروني">
+        <textarea rows="5" placeholder="كيف يمكنني مساعدتك؟"></textarea>
+        <button class="btn" onclick="alert('شكراً لك! محمود سيستلم رسالتك قريباً')">إرسال الآن</button>
+    </div>
+</section>
 
-        let ul = document.getElementById("taskList");
-        let li = document.createElement("li");
-        
-        li.innerHTML = `
-            <span>${taskValue}</span>
-            <button class="delete-btn" onclick="this.parentElement.remove()">حذف</button>
-        `;
-        
-        ul.appendChild(li);
-        input.value = ""; // تفريغ الخانة بعد الإضافة
-    }
-</script>
+<footer style="text-align: center; padding: 40px; background: var(--main-dark); color: white;">
+    صُنع بواسطة المبرمج محمود &copy; 2026
+</footer>
 
 </body>
 </html>
